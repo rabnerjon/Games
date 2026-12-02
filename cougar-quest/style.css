@@ -148,6 +148,35 @@ body {
 .py-console.ok { color: #7CF0A6; }
 .py-console.err { color: #FF8A8A; }
 
+/* ---------- Login Breaker ---------- */
+.web-title { font-size: 22px; font-weight: 800; color: var(--navy); margin: 4px 0 10px; }
+.web-diagram { display: flex; align-items: stretch; gap: 8px; }
+.web-box { flex: 1; background: var(--paper); border: 3px solid #DCE3EC; border-radius: 16px; padding: 12px; text-align: center; }
+.web-icon { font-size: 34px; }
+.web-name { font-weight: 800; color: var(--navy); font-size: 19px; margin-bottom: 4px; }
+.web-line { font-size: 15px; color: var(--muted); }
+.web-arrow { align-self: center; font-size: 28px; color: var(--gold); font-weight: 800; }
+.web-note { font-size: 17px; }
+@media (max-width: 640px) { .web-diagram { flex-direction: column; } .web-arrow { transform: rotate(90deg); } }
+
+.level-tag { display: inline-block; background: var(--navy); color: var(--gold); font-weight: 800; padding: 4px 12px; border-radius: 999px; font-size: 14px; }
+.goal { font-size: 18px; margin: 8px 0 12px; }
+.goal code, .feedback code { font-family: var(--mono); background: var(--paper); padding: 1px 6px; border-radius: 6px; }
+.login-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 14px; align-items: start; }
+@media (max-width: 680px) { .login-layout { grid-template-columns: 1fr; } }
+.login-site { background: #FFFDF6; border: 3px solid #E9DFC4; border-radius: 16px; padding: 14px; display: grid; gap: 8px; }
+.login-site.patched { border-color: var(--good); background: #F2FBF6; }
+.login-brand { font-weight: 800; color: var(--navy); }
+.login-sim { font-size: 12px; color: var(--muted); margin-top: -6px; }
+.login-input { font: inherit; font-family: var(--mono); font-size: 17px; padding: 9px 12px; border-radius: 10px; border: 2px solid #D3DBE6; outline: none; }
+.login-input:focus { border-color: var(--gold); }
+.query-label { font-weight: 700; color: var(--muted); font-size: 14px; margin-bottom: 6px; }
+.query-box { background: #1E2433; color: #E6EDF7; font-family: var(--mono); font-size: 16px; padding: 12px 14px; border-radius: 12px; line-height: 1.6; word-break: break-all; }
+.q-in { background: rgba(255, 184, 28, 0.25); color: #FFD66B; border-radius: 4px; padding: 0 2px; white-space: pre-wrap; }
+.q-ph { color: #7CF0A6; }
+.q-values { margin-top: 8px; color: #9FB0CC; font-size: 14px; }
+.ethics { margin-top: 10px; font-weight: 800; color: var(--navy); }
+
 /* ---------- Intro card ---------- */
 .intro { text-align: center; }
 .intro-badge { font-size: 54px; }

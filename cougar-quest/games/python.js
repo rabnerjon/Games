@@ -129,7 +129,8 @@ window.CQ = window.CQ || {};
           message.className = 'feedback'; message.style.display = ''; message.textContent = '💡 ' + p.hint; input.focus();
         } });
         const runBtn = el('button', { class: 'btn btn-gold', text: 'Run ▶', onclick: run });
-        input.addEventListener('keydown', (e) => { if (e.key === 'Enter') run(); });
+        // preventDefault stops this same Enter press from also "clicking" the Next button we focus.
+        input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); run(); } });
 
         function run() {
           if (!input.value.trim()) { CQ.ui.shake(input); return; }
