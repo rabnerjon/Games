@@ -115,6 +115,22 @@ body {
 .progress-dots span.done { background: var(--gold); }
 .progress-dots span.now { background: var(--navy); }
 
+/* ---------- Shared game bits ---------- */
+.math { font-family: "Cambria Math", Cambria, "Times New Roman", serif; }
+.fb-title { font-weight: 800; margin-bottom: 4px; }
+.fb-formula { font-size: 20px; margin: 6px 0; color: var(--navy); }
+.feedback .btn-row { margin-top: 10px; }
+
+/* ---------- Derivative Dash ---------- */
+.calc-card {
+  background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: var(--white);
+  border-radius: 18px; padding: 18px 22px; text-align: center;
+}
+.calc-rule { color: var(--gold); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; font-size: 14px; }
+.calc-q { font-size: 20px; margin-top: 8px; }
+.calc-q .math { font-size: 34px; display: block; margin-top: 6px; }
+.choice.math { font-size: 22px; font-weight: 400; text-align: center; }
+
 /* ---------- Intro card ---------- */
 .intro { text-align: center; }
 .intro-badge { font-size: 54px; }
