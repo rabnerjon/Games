@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cougar Quest Tests</title>
+  <style>
+    body { font-family: Consolas, monospace; background: #fff; color: #111; padding: 16px; }
+    .pass { color: #1a7f37; } .fail { color: #c62828; font-weight: bold; }
+    #summary { font-size: 20px; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <!-- Open this page to run every automated test. It never starts the actual game. -->
+  <div id="summary">running…</div>
+  <div id="results"></div>
+
+  <script src="tests/harness.js"></script>
+  <!-- Source files: same order as index.html -->
+  <script src="main.js"></script>
+  <!-- Test files -->
+  <script src="tests/state.test.js"></script>
+  <script>runTests();</script>
+</body>
+</html>
