@@ -116,6 +116,7 @@ window.CQ = window.CQ || {};
   // Run fn whenever progress changes (a class passed, or a reset).
   CQ.onProgress = function (fn) { progressListeners.push(fn); };
   function fireProgress() { progressListeners.forEach((fn) => fn(CQ.state)); }
+  CQ.fireProgress = fireProgress; // the end screen's "Restart semester" uses this too
 
   CQ.isOverlayOpen = function () { return current !== null; };
 

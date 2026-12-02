@@ -195,6 +195,23 @@ body {
 .feedback.dm-reveal { background: #FFF6DD; }
 .dm-quote { font-family: Georgia, serif; font-style: italic; margin: 4px 0; }
 
+/* ---------- End screen ---------- */
+.end { text-align: center; }
+.end-badge { font-size: 54px; }
+.end h1 { color: var(--navy); margin: 4px 0 0; font-size: 38px; }
+.end-sub { color: var(--muted); font-weight: 700; margin: 4px 0 16px; }
+.end-rows { display: grid; gap: 8px; text-align: left; }
+.end-row { display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: var(--paper); }
+.end-row.passed { background: #FFF6DD; }
+.end-star { font-size: 24px; color: var(--gold); }
+.end-row:not(.passed) .end-star { color: var(--muted); }
+.end-class { font-weight: 700; color: var(--navy); }
+.end-aim { font-weight: 800; color: var(--navy); text-align: right; }
+@media (max-width: 600px) { .end-row { grid-template-columns: 28px 1fr; } .end-aim { grid-column: 2; text-align: left; } }
+.end-total { margin: 16px 0 8px; font-size: 20px; }
+.end-quote { margin: 12px auto; font-family: Georgia, serif; font-size: 20px; font-style: italic; color: var(--navy); }
+.end-quote cite { display: block; font-size: 15px; margin-top: 4px; color: var(--muted); }
+
 /* ---------- Intro card ---------- */
 .intro { text-align: center; }
 .intro-badge { font-size: 54px; }
