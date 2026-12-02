@@ -177,6 +177,13 @@ body {
 .q-values { margin-top: 8px; color: #9FB0CC; font-size: 14px; }
 .ethics { margin-top: 10px; font-weight: 800; color: var(--navy); }
 
+/* ---------- Founders' Quiz ---------- */
+.ah-card { background: var(--navy); color: #FFFFFF; border-radius: 16px; padding: 16px 20px; }
+.ah-num { color: var(--gold); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; font-size: 14px; }
+.ah-q { font-size: 22px; font-weight: 700; margin-top: 6px; line-height: 1.35; }
+.ah-choices .choice { font-size: 17px; text-align: left; }
+.ah-source { margin-top: 8px; font-size: 13px; color: var(--muted); font-style: italic; }
+
 /* ---------- Intro card ---------- */
 .intro { text-align: center; }
 .intro-badge { font-size: 54px; }
