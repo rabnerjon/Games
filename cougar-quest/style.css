@@ -184,6 +184,17 @@ body {
 .ah-choices .choice { font-size: 17px; text-align: left; }
 .ah-source { margin-top: 8px; font-size: 13px; color: var(--muted); font-style: italic; }
 
+/* ---------- Doctrinal Mastery Race ---------- */
+.dm-card { background: var(--navy); color: #FFFFFF; border-radius: 16px; padding: 16px 20px; }
+.dm-num { color: var(--gold); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; font-size: 14px; }
+.dm-phrase { font-family: Georgia, serif; font-size: 26px; line-height: 1.35; margin: 10px 0 14px; }
+.dm-bar { height: 10px; background: rgba(255, 255, 255, 0.18); border-radius: 6px; overflow: hidden; }
+.dm-bar-fill { height: 100%; width: 100%; background: var(--gold); transition: width 50ms linear; }
+.dm-choices .choice { font-size: 20px; text-align: center; }
+.choice.missed { opacity: 0.55; }
+.feedback.dm-reveal { background: #FFF6DD; }
+.dm-quote { font-family: Georgia, serif; font-style: italic; margin: 4px 0; }
+
 /* ---------- Intro card ---------- */
 .intro { text-align: center; }
 .intro-badge { font-size: 54px; }
