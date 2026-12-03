@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cougar Quest — Freshman Fall at BYU</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- The campus map is drawn on this canvas by hub.js -->
+  <div id="stage">
+    <canvas id="campus" width="960" height="608" aria-label="BYU campus map"></canvas>
+  </div>
+
+  <!-- Score bar along the top -->
+  <div id="hud"><span id="hud-text">Classes passed: 0/5 · Score: 0</span> <span id="mute-flag"></span></div>
+  <div id="hud-tip">Press <b>H</b> for help</div>
+
+  <!-- Mini-games, the intro card, and the end screen appear inside this overlay -->
+  <div id="overlay"></div>
+
+  <!-- Help panel (toggle with H) -->
+  <div id="help">
+    <h3>Controls</h3>
+    <p><b>WASD / Arrow keys</b> — walk · walk into a door to enter</p>
+    <h3>Presenter shortcuts</h3>
+    <p><b>1</b> Math 112 · <b>2</b> Intro to CS · <b>3</b> Cybersecurity · <b>4</b> American Heritage · <b>5</b> Gospel</p>
+    <p><b>0</b> End screen · <b>Esc</b> back to campus · <b>M</b> mute · <b>H</b> close this</p>
+  </div>
+
+  <!-- Classic scripts (no modules) so the game works by double-clicking this file. -->
+  <script src="main.js"></script>
+  <script src="audio.js"></script>
+  <script src="ui.js"></script>
+  <script src="hub.js"></script>
+  <script src="games/calc.js"></script>
+  <script src="games/python.js"></script>
+  <script src="games/cyber.js"></script>
+  <script src="games/heritage.js"></script>
+  <script src="games/gospel.js"></script>
+  <script src="end.js"></script>
+  <script>CQ.boot();</script>
+</body>
+</html>

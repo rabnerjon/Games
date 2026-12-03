@@ -1,0 +1,245 @@
+/* style.css — the look of Cougar Quest: BYU navy and white, with gold for wins. */
+
+:root {
+  --navy: #002E5D;
+  --navy-2: #0B3D73;
+  --white: #FFFFFF;
+  --gold: #FFB81C;
+  --gold-2: #FFD66B;
+  --ink: #1B2430;
+  --muted: #5C6B7A;
+  --good: #1E9E5A;
+  --bad: #D64545;
+  --paper: #F6F8FB;
+  --radius: 18px;
+  --font: "Segoe UI Rounded", "Nunito", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --mono: Consolas, "Cascadia Code", "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: radial-gradient(circle at 50% 30%, #0E4A87, var(--navy) 70%);
+  color: var(--ink);
+  font-family: var(--font);
+  overflow: hidden;
+}
+
+/* ---------- Campus canvas ---------- */
+#stage { position: fixed; inset: 0; display: grid; place-items: center; }
+#campus {
+  display: block;
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  image-rendering: auto;
+}
+
+/* ---------- HUD ---------- */
+#hud {
+  position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+  background: var(--white); color: var(--navy);
+  padding: 8px 18px; border-radius: 999px; font-weight: 800; font-size: 17px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); z-index: 5; white-space: nowrap;
+}
+#hud-tip {
+  position: fixed; bottom: 10px; right: 14px; color: rgba(255, 255, 255, 0.75); font-size: 14px; z-index: 5;
+}
+
+/* ---------- Help panel ---------- */
+#help {
+  position: fixed; bottom: 40px; right: 14px; width: min(420px, calc(100vw - 28px));
+  background: var(--white); border-radius: var(--radius); padding: 6px 18px 10px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); z-index: 30;
+  transform: translateY(20px); opacity: 0; pointer-events: none; transition: 0.2s;
+}
+#help.open { transform: none; opacity: 1; pointer-events: auto; }
+#help h3 { color: var(--navy); margin: 10px 0 4px; }
+#help p { margin: 4px 0; }
+
+/* ---------- Overlay + panels ---------- */
+#overlay {
+  position: fixed; inset: 0; z-index: 20; display: none;
+  place-items: center; padding: 16px;
+  background: rgba(0, 20, 45, 0.55); backdrop-filter: blur(3px);
+}
+#overlay.open { display: grid; }
+.panel {
+  width: min(820px, 100%); max-height: calc(100vh - 32px); overflow: auto;
+  background: var(--white); border-radius: 24px; padding: 22px 26px 26px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  border-top: 8px solid var(--gold);
+  animation: pop 0.28s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+@keyframes pop { from { transform: scale(0.85); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.game-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+.game-class { color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; }
+.game-title { margin: 2px 0 0; color: var(--navy); font-size: 30px; }
+.close-btn {
+  border: none; background: var(--paper); color: var(--navy); font-size: 20px; font-weight: 800;
+  width: 40px; height: 40px; border-radius: 50%; cursor: pointer; flex-shrink: 0;
+}
+.close-btn:hover { background: #E6ECF4; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  font: inherit; font-weight: 800; font-size: 18px; border: none; cursor: pointer;
+  padding: 12px 22px; border-radius: 14px; transition: transform 0.12s, box-shadow 0.12s;
+}
+.btn:hover { transform: translateY(-2px) scale(1.03); }
+.btn:active { transform: translateY(1px) scale(0.98); }
+.btn-gold { background: var(--gold); color: var(--navy); box-shadow: 0 5px 0 #C98A00; }
+.btn-navy { background: var(--navy); color: var(--white); box-shadow: 0 5px 0 #001A36; }
+.btn-ghost { background: var(--paper); color: var(--navy); box-shadow: 0 5px 0 #D3DBE6; }
+.btn:disabled { opacity: 0.5; cursor: default; transform: none; }
+.btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+
+/* Answer choices used by several games */
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+@media (max-width: 600px) { .choices { grid-template-columns: 1fr; } }
+.choice {
+  font: inherit; font-size: 19px; font-weight: 700; text-align: left; cursor: pointer;
+  background: var(--paper); color: var(--ink); border: 3px solid #DCE3EC; border-radius: 14px;
+  padding: 14px 16px; transition: transform 0.12s, border-color 0.12s, background 0.12s;
+}
+.choice:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--gold); }
+.choice:disabled { cursor: default; }
+.choice.right { background: #E3F6EC; border-color: var(--good); }
+.choice.wrong { background: #FCE8E8; border-color: var(--bad); }
+
+.feedback { margin-top: 14px; padding: 12px 16px; border-radius: 14px; background: var(--paper); font-size: 17px; }
+.feedback.good { background: #E3F6EC; }
+.feedback.bad { background: #FCE8E8; }
+.progress-dots { display: flex; gap: 6px; margin: 4px 0 8px; }
+.progress-dots span { width: 12px; height: 12px; border-radius: 50%; background: #DCE3EC; }
+.progress-dots span.done { background: var(--gold); }
+.progress-dots span.now { background: var(--navy); }
+
+/* ---------- Shared game bits ---------- */
+.math { font-family: "Cambria Math", Cambria, "Times New Roman", serif; }
+.fb-title { font-weight: 800; margin-bottom: 4px; }
+.fb-formula { font-size: 20px; margin: 6px 0; color: var(--navy); }
+.feedback .btn-row { margin-top: 10px; }
+
+/* ---------- Derivative Dash ---------- */
+.calc-card {
+  background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: var(--white);
+  border-radius: 18px; padding: 18px 22px; text-align: center;
+}
+.calc-rule { color: var(--gold); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; font-size: 14px; }
+.calc-q { font-size: 20px; margin-top: 8px; }
+.calc-q .math { font-size: 34px; display: block; margin-top: 6px; }
+.choice.math { font-size: 22px; font-weight: 400; text-align: center; }
+
+/* ---------- Python Puzzles ---------- */
+.py-topic { color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; font-size: 14px; }
+.py-target { display: flex; align-items: center; gap: 12px; margin: 8px 0 12px; font-weight: 700; color: var(--navy); }
+.py-target pre { margin: 0; background: #FFF6DD; border: 2px dashed var(--gold); padding: 6px 12px; border-radius: 10px; font-family: var(--mono); color: var(--ink); }
+.py-editor { background: #1E2433; color: #E6EDF7; border-radius: 14px; padding: 14px 10px; font-family: var(--mono); font-size: 19px; line-height: 1.7; }
+.py-line { white-space: pre; }
+.py-ln { display: inline-block; width: 28px; color: #5F6B85; user-select: none; }
+.py-kw { color: #FF8FB1; } .py-fn { color: #7FD1FF; } .py-str { color: #B7F07B; } .py-num { color: #FFC66D; }
+.py-blank {
+  font: inherit; width: 7ch; padding: 0 6px; margin: 0 2px; border-radius: 6px;
+  border: 2px solid var(--gold); background: #2C3550; color: #FFFFFF; outline: none;
+}
+.py-blank:focus { box-shadow: 0 0 0 3px rgba(255, 184, 28, 0.4); }
+.py-console { background: #0F1420; color: #C9D3E3; font-family: var(--mono); padding: 10px 14px; border-radius: 12px; margin: 12px 0 0; min-height: 44px; white-space: pre-wrap; }
+.py-console.ok { color: #7CF0A6; }
+.py-console.err { color: #FF8A8A; }
+
+/* ---------- Login Breaker ---------- */
+.web-title { font-size: 22px; font-weight: 800; color: var(--navy); margin: 4px 0 10px; }
+.web-diagram { display: flex; align-items: stretch; gap: 8px; }
+.web-box { flex: 1; background: var(--paper); border: 3px solid #DCE3EC; border-radius: 16px; padding: 12px; text-align: center; }
+.web-icon { font-size: 34px; }
+.web-name { font-weight: 800; color: var(--navy); font-size: 19px; margin-bottom: 4px; }
+.web-line { font-size: 15px; color: var(--muted); }
+.web-arrow { align-self: center; font-size: 28px; color: var(--gold); font-weight: 800; }
+.web-note { font-size: 17px; }
+@media (max-width: 640px) { .web-diagram { flex-direction: column; } .web-arrow { transform: rotate(90deg); } }
+
+.level-tag { display: inline-block; background: var(--navy); color: var(--gold); font-weight: 800; padding: 4px 12px; border-radius: 999px; font-size: 14px; }
+.goal { font-size: 18px; margin: 8px 0 12px; }
+.goal code, .feedback code { font-family: var(--mono); background: var(--paper); padding: 1px 6px; border-radius: 6px; }
+.login-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 14px; align-items: start; }
+@media (max-width: 680px) { .login-layout { grid-template-columns: 1fr; } }
+.login-site { background: #FFFDF6; border: 3px solid #E9DFC4; border-radius: 16px; padding: 14px; display: grid; gap: 8px; }
+.login-site.patched { border-color: var(--good); background: #F2FBF6; }
+.login-brand { font-weight: 800; color: var(--navy); }
+.login-sim { font-size: 12px; color: var(--muted); margin-top: -6px; }
+.login-input { font: inherit; font-family: var(--mono); font-size: 17px; padding: 9px 12px; border-radius: 10px; border: 2px solid #D3DBE6; outline: none; }
+.login-input:focus { border-color: var(--gold); }
+.query-label { font-weight: 700; color: var(--muted); font-size: 14px; margin-bottom: 6px; }
+.query-box { background: #1E2433; color: #E6EDF7; font-family: var(--mono); font-size: 16px; padding: 12px 14px; border-radius: 12px; line-height: 1.6; word-break: break-all; }
+.q-in { background: rgba(255, 184, 28, 0.25); color: #FFD66B; border-radius: 4px; padding: 0 2px; white-space: pre-wrap; }
+.q-ph { color: #7CF0A6; }
+.q-values { margin-top: 8px; color: #9FB0CC; font-size: 14px; }
+.ethics { margin-top: 10px; font-weight: 800; color: var(--navy); }
+
+/* ---------- Founders' Quiz ---------- */
+.ah-card { background: var(--navy); color: #FFFFFF; border-radius: 16px; padding: 16px 20px; }
+.ah-num { color: var(--gold); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; font-size: 14px; }
+.ah-q { font-size: 22px; font-weight: 700; margin-top: 6px; line-height: 1.35; }
+.ah-choices .choice { font-size: 17px; text-align: left; }
+.ah-source { margin-top: 8px; font-size: 13px; color: var(--muted); font-style: italic; }
+
+/* ---------- Doctrinal Mastery Race ---------- */
+.dm-card { background: var(--navy); color: #FFFFFF; border-radius: 16px; padding: 16px 20px; }
+.dm-num { color: var(--gold); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; font-size: 14px; }
+.dm-phrase { font-family: Georgia, serif; font-size: 26px; line-height: 1.35; margin: 10px 0 14px; }
+.dm-bar { height: 10px; background: rgba(255, 255, 255, 0.18); border-radius: 6px; overflow: hidden; }
+.dm-bar-fill { height: 100%; width: 100%; background: var(--gold); transition: width 50ms linear; }
+.dm-choices .choice { font-size: 20px; text-align: center; }
+.choice.missed { opacity: 0.55; }
+.feedback.dm-reveal { background: #FFF6DD; }
+.dm-quote { font-family: Georgia, serif; font-style: italic; margin: 4px 0; }
+
+/* ---------- End screen ---------- */
+.end { text-align: center; }
+.end-badge { font-size: 54px; }
+.end h1 { color: var(--navy); margin: 4px 0 0; font-size: 38px; }
+.end-sub { color: var(--muted); font-weight: 700; margin: 4px 0 16px; }
+.end-rows { display: grid; gap: 8px; text-align: left; }
+.end-row { display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: var(--paper); }
+.end-row.passed { background: #FFF6DD; }
+.end-star { font-size: 24px; color: var(--gold); }
+.end-row:not(.passed) .end-star { color: var(--muted); }
+.end-class { font-weight: 700; color: var(--navy); }
+.end-aim { font-weight: 800; color: var(--navy); text-align: right; }
+@media (max-width: 600px) { .end-row { grid-template-columns: 28px 1fr; } .end-aim { grid-column: 2; text-align: left; } }
+.end-total { margin: 16px 0 8px; font-size: 20px; }
+.end-quote { margin: 12px auto; font-family: Georgia, serif; font-size: 20px; font-style: italic; color: var(--navy); }
+.end-quote cite { display: block; font-size: 15px; margin-top: 4px; color: var(--muted); }
+
+/* ---------- Intro card ---------- */
+.intro { text-align: center; }
+.intro-badge { font-size: 54px; }
+.intro h1 { margin: 0; color: var(--navy); font-size: 48px; letter-spacing: 0.01em; }
+.intro-sub { margin: 2px 0 14px; color: var(--gold); font-weight: 800; font-size: 20px; text-shadow: 0 1px 0 #C98A00; }
+.intro-controls { list-style: none; padding: 0; margin: 12px auto; display: inline-block; text-align: left; }
+.intro-controls li { margin: 4px 0; }
+.intro .btn-row { justify-content: center; }
+.intro-status { color: var(--good); font-weight: 700; min-height: 1.2em; }
+
+/* ---------- Results card ---------- */
+.results { text-align: center; padding: 8px 0; }
+.results-badge { font-size: 56px; animation: bounce 0.9s ease infinite alternate; }
+@keyframes bounce { to { transform: translateY(-8px); } }
+.results h2 { margin: 4px 0; color: var(--navy); font-size: 34px; }
+.results-stars { font-size: 40px; color: var(--gold); letter-spacing: 6px; }
+.results-score { font-size: 20px; font-weight: 800; color: var(--navy); }
+.results-learned { max-width: 560px; margin: 14px auto; font-size: 18px; }
+
+/* ---------- Effects ---------- */
+.shake { animation: shake 0.45s; }
+@keyframes shake {
+  20% { transform: translateX(-8px); } 40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); } 80% { transform: translateX(5px); }
+}
+.confetti-layer { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+.confetti-layer i {
+  position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 2px;
+  animation-name: fall; animation-timing-function: linear; animation-fill-mode: forwards;
+}
+@keyframes fall { to { top: 110vh; transform: rotate(720deg) translateX(40px); } }

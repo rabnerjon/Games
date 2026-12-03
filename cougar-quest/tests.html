@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cougar Quest Tests</title>
+  <style>
+    body { font-family: Consolas, monospace; background: #fff; color: #111; padding: 16px; }
+    .pass { color: #1a7f37; } .fail { color: #c62828; font-weight: bold; }
+    #summary { font-size: 20px; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <!-- Open this page to run every automated test. It never starts the actual game. -->
+  <div id="summary">running…</div>
+  <div id="results"></div>
+
+  <script src="tests/harness.js"></script>
+  <!-- Source files: same order as index.html -->
+  <script src="main.js"></script>
+  <script src="audio.js"></script>
+  <script src="ui.js"></script>
+  <script src="hub.js"></script>
+  <script src="games/calc.js"></script>
+  <script src="games/python.js"></script>
+  <script src="games/cyber.js"></script>
+  <script src="games/heritage.js"></script>
+  <script src="games/gospel.js"></script>
+  <script src="end.js"></script>
+  <!-- Test files -->
+  <script src="tests/state.test.js"></script>
+  <script src="tests/shell.test.js"></script>
+  <script src="tests/hub.test.js"></script>
+  <script src="tests/calc.test.js"></script>
+  <script src="tests/python.test.js"></script>
+  <script src="tests/cyber.test.js"></script>
+  <script src="tests/heritage.test.js"></script>
+  <script src="tests/gospel.test.js"></script>
+  <script src="tests/end.test.js"></script>
+  <script>runTests();</script>
+</body>
+</html>
