@@ -11,9 +11,10 @@
 // entries to the shared catalogue, window.GameData, using Object.assign
 // (which copies every property of one object into another).
 //
-// game.js has three small hooks for Act 2 (see "ACT 2" comments there): the
+// game.js has a few small hooks for Act 2 (search it for "ACT 2"): the
 // "Act 1 Complete" screen when Varkhul dies, Isolde's special fight rules,
-// and the true ending. Everything else lives here.
+// the true ending, a "True victories" record, and names for the new map
+// levels (from LEVEL_NAMES_EXTRA below). Everything else lives here.
 //
 // Changes to original places are small and additive (bottom of this file):
 //   - the castle gatehouse gets a road east, locked until Varkhul is dead
@@ -329,6 +330,8 @@
           g.print("Mother Vesna looks at your crown, then at you. 'So the Conclave's first customer finally died. Good.' She lowers her voice. 'People vanish from Tanners' Row, and come back here sick and cold, with less life in them than they left with. The Conclave is taking it, somehow, and selling it to the rich.'", 'npc');
           g.print("'They keep accounts of everything. There's a ledger in the archive under their Spire. Bring it to me, and I can make the whole city see what they are.'", 'npc');
           g.quest('ledger', 1);
+          // Already found the ledger before meeting her? Then skip ahead.
+          if (g.has('conclave_ledger')) g.quest('ledger', 2);
           return true;
         },
         talk: [
@@ -463,6 +466,11 @@
       // The warded door opens freely from this side, so getting in here unseals
       // it. Coming in the back way still counts as finding the Spire (journal).
       onEnter(g) { g.set('spire_unsealed'); g.set('spire_found'); },
+      // Pell's grate is padlocked on the Undercity side, so it blocks you from here too.
+      canExit(g, dir) {
+        if (dir === 'e' && !g.flag('grate_open')) return "The tunnel east ends at an iron grate, padlocked from the other side. Through the bars you can see a smuggler's camp, and a smuggler, waving.";
+        return null;
+      },
       features: [
         { kw: ['jars', 'jar', 'names', 'glow'], text: "Each jar holds a faint, flickering light, labelled with a name and a street: 'TOMAS, TANNERS' ROW.' 'EDDA, TANNERS' ROW.' Years of life, bottled and waiting for a buyer." },
         { kw: ['shelves', 'ledgers', 'contracts'], text: "Contracts for immortality, signed by half the nobility of Vellmark. One, very old, is signed in a cramped, furious hand: VARKHUL." },

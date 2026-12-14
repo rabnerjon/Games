@@ -533,7 +533,7 @@
 
   // When an enemy's health hits zero: the lich revives if his jar is intact;
   // otherwise you collect gold, item drops and XP, and the monster is removed.
-  // Defeating the lich wins the game.
+  // Defeating the lich ends Act 1; defeating Isolde (Act 2) wins the game.
   // Returns true if combat is over.
   function enemyDefeated() {
     const e = C.e;
@@ -551,7 +551,7 @@
     const xp = e.xp;
     C = null;
     gainXp(xp);
-    // A boss may do something once it is truly dead (the lich's death wins the game).
+    // A boss may do something once it is truly dead (the lich ends Act 1, Isolde ends the game).
     if (sp && sp.defeated && sp.defeated()) return true;
     autosave();
     return true;

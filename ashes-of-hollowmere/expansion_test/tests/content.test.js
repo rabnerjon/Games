@@ -121,6 +121,22 @@
     assertTrue(typeof q.doneText === 'string', 'done text');
   });
 
+  test('the Undercity grate is locked from both sides', () => {
+    const arch = D.ROOMS.spire_archive;
+    assertTrue(typeof arch.canExit(fakeG([]), 'e') === 'string', 'archive -> undercity blocked before');
+    assertEqual(arch.canExit(fakeG(['grate_open']), 'e'), null, 'open after');
+    assertEqual(arch.canExit(fakeG([]), 'u'), null, 'stairs up always fine');
+  });
+
+  test('Vesna moves the ledger quest on if you already carry the ledger', () => {
+    const calls = [];
+    const g = Object.assign(fakeG([], ['conclave_ledger']), {
+      questStage: () => 0, quest: (id, st) => calls.push(id + ':' + st),
+    });
+    D.ROOMS.vell_temple.npc.onTalk(g);
+    assertEqual(calls, ['ledger:1', 'ledger:2']);
+  });
+
   test('new map levels are named', () => {
     assertEqual(D.LEVEL_NAMES_EXTRA[3], 'The Gilded Spire');
     assertEqual(D.LEVEL_NAMES_EXTRA['-3'], 'Under Vellmark');
