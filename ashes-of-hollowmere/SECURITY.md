@@ -47,3 +47,13 @@ It gets the same treatment as saves: it is read inside `try/catch`, only known f
 numbers must be whole and in range, the hero name is stripped to letters, digits and spaces,
 and everything is displayed with `textContent`. Tested with broken JSON, negative and text
 values, and an `<img onerror>` name: bad values were discarded and no script ran.
+
+## Update — Act 2: The Gilded Eye (December 14, 2026)
+
+Act 2 adds one new stored value: a `trueWins` count in the Hall of Records. It is checked
+exactly like the other record numbers (whole number, 0 to 1,000,000,000; anything else is
+dropped and shows as 0) and displayed with `textContent`. Tested with a negative number and an
+`<img onerror>` string: both were discarded and nothing ran. The new region, `vellmark.js`, is a
+local file loaded with a `<script src>` tag, so the Content Security Policy is unchanged. It
+adds no network requests, no `innerHTML` and no new save fields (only new room IDs and flag
+names, which the existing save validation already checks).
