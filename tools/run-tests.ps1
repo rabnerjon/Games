@@ -1,8 +1,11 @@
 # run-tests.ps1 — runs cougar-quest/tests.html in headless Google Chrome and prints the results.
 # Exits 0 only when every test passed. Usage: powershell -NoProfile -File tools/run-tests.ps1
+# Optional: -Page <path from the repo root> runs a different test page, e.g.
+#   powershell -NoProfile -File tools/run-tests.ps1 -Page "ashes-of-hollowmere\expansion_test\tests.html"
+param([string]$Page = 'cougar-quest\tests.html')
 $ErrorActionPreference = 'Continue'
 $repo = Split-Path -Parent $PSScriptRoot
-$page = Join-Path $repo 'cougar-quest\tests.html'
+$page = Join-Path $repo $Page
 $url = 'file:///' + ($page -replace '\\', '/' -replace ' ', '%20')
 $chrome = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
 $profileDir = Join-Path $env:TEMP ('cq-test-profile-' + [guid]::NewGuid())
