@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Ashes of Hollowmere — Content Tests</title>
+  <style>
+    body { font-family: Consolas, monospace; background: #fff; color: #111; padding: 16px; }
+    .pass { color: #1a7f37; } .fail { color: #c62828; font-weight: bold; }
+    #summary { font-size: 20px; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <!-- Open this page to check the game's content for mistakes (broken exits,
+       missing items, overlapping map squares...). It never starts the game:
+       game.js is deliberately not loaded. -->
+  <div id="summary">running…</div>
+  <div id="results"></div>
+
+  <!-- The tiny test runner shared with Cougar Quest. -->
+  <script src="../../cougar-quest/tests/harness.js"></script>
+  <!-- Content files: same order as index.html, without game.js -->
+  <script src="data.js"></script>
+  <script src="rooms.js"></script>
+  <script src="systems.js"></script>
+  <script src="mere.js"></script>
+  <script src="vellmark.js"></script>
+  <!-- Test files -->
+  <script src="tests/content.test.js"></script>
+  <script>runTests();</script>
+</body>
+</html>

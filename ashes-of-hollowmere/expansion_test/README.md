@@ -37,6 +37,28 @@ Some nights you can still hear the chapel bell ringing under the water.
 The expansion is entirely optional; the original route to victory works exactly as before.
 Saves from before the expansion still load, and the new region is ready for them.
 
+## Act 2: The Gilded Eye
+
+Killing Varkhul is now the end of **Act 1**, not the end of the game. His iron crown carries
+a seal that isn't his: the gilded eye of the **Gilded Conclave**, the alchemists who sold
+him his immortality. Follow the road east out of the valley to the city of **Vellmark** and
+find out who's buying forever now.
+
+- An **Act 1 Complete** screen: your win is recorded, your save is kept, and you can
+  **Continue to Act 2** with the same character
+- 10 new locations: the King's Road, the city gate, the market square, the Temple of the Dawn,
+  Tanners' Row, the Undercity, and the Gilded Spire's foyer, archive, vault and top floor
+- 6 new enemies and a new final boss, **High Magister Isolde Varn**, who heals herself with
+  gold from the Conclave vault, unless you empty it first
+- 2 new spells (Dawnlight and the Leaden Curse), a city shop with better gear
+- New people: Sergeant Brask, Tobin the crier, Mother Vesna and Pell the smuggler
+- Puzzles with several solutions: three ways into the city, three ways into the archive
+- A new main quest, *The Gilded Eye*, and a side quest, *Vesna's Proof*
+- If you have the Drowned Mere's **Tear of the Mere**, it protects you from Isolde's chains
+- A **True Victory** ending and a new **True victories** stat in the Hall of Records
+
+Act 2 opens only after Varkhul is dead. Older saves load and can play through to it.
+
 ## Running it locally
 
 There's nothing to install or build. Just open `index.html` in a web browser, or serve the folder with any static web server.
@@ -51,6 +73,8 @@ There's nothing to install or build. Just open `index.html` in a web browser, or
 | `rooms.js` | The world map, characters and puzzles |
 | `systems.js` | Quests (the journal) and brewing recipes |
 | `mere.js` | The Drowned Mere expansion: its rooms, people, monsters, items, spells and art |
+| `vellmark.js` | Act 2, The Gilded Eye: the road to Vellmark and everything in the city |
+| `tests.html` | Content checks (broken exits, missing items, Act 2 rules). Open it in a browser |
 | `game.js` | Game engine, command parser and interface |
 | `SECURITY.md` | Security review |
 

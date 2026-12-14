@@ -62,7 +62,9 @@
   // The reverse: turns a short code back into a full word to show the player.
   const DIR_NAMES = { n: 'north', s: 'south', e: 'east', w: 'west', u: 'up', d: 'down' };
   // Labels shown above the map for each height level (the z number in rooms.js).
-  const LEVEL_NAMES = { 2: 'Tower Roof', 1: 'Tower Study', 0: 'Hollowmere & Duskholm', '-1': 'The Dungeons', '-2': 'Beneath the Mere' };
+  // Expansions can name extra levels (Act 2 adds the Spire and Under Vellmark).
+  const LEVEL_NAMES = Object.assign({ 2: 'Tower Roof', 1: 'Tower Study', 0: 'Hollowmere & Duskholm', '-1': 'The Dungeons', '-2': 'Beneath the Mere' },
+    D.LEVEL_NAMES_EXTRA || {});
   // "Filler" words the parser ignores, so "take the sword" means the same as
   // "take sword". A Set is a list where each word appears only once and can
   // be checked very quickly.
@@ -531,7 +533,7 @@
 
   // When an enemy's health hits zero: the lich revives if his jar is intact;
   // otherwise you collect gold, item drops and XP, and the monster is removed.
-  // Defeating the lich wins the game.
+  // Defeating the lich ends Act 1; defeating Isolde (Act 2) wins the game.
   // Returns true if combat is over.
   function enemyDefeated() {
     const e = C.e;
@@ -549,7 +551,7 @@
     const xp = e.xp;
     C = null;
     gainXp(xp);
-    // A boss may do something once it is truly dead (the lich's death wins the game).
+    // A boss may do something once it is truly dead (the lich ends Act 1, Isolde ends the game).
     if (sp && sp.defeated && sp.defeated()) return true;
     autosave();
     return true;
@@ -586,7 +588,9 @@
         if (S.amulet === 'mere_tear') { dmg = Math.ceil(dmg / 2); print('The Tear of the Mere drinks in half of the grave-light. (You take ' + dmg + '.)', 'magic'); }
         return dmg;
       },
-      defeated() { S.flags.lich_dead = true; win(); return true; },
+      // ACT 2: his death now ends Act 1 instead of the whole game. Returning
+      // false lets the game autosave, so "Continue to Act 2" has a save to continue.
+      defeated() { S.flags.lich_dead = true; actOneComplete(); return false; },
     },
     // Queen Elspeth, the Drowned Queen (mere expansion). Every fourth turn she
     // drags you under (ignores armor, drains mana). Once, when badly hurt, the
@@ -612,6 +616,37 @@
         advanceQuest('bell', 5);
         return false;
       },
+    },
+    // ACT 2: High Magister Isolde Varn (vellmark.js). Every fourth turn, if she
+    // is hurt, she spends gold from the Conclave vault to heal — unless the
+    // player emptied the vault first, in which case she wastes her turn
+    // reaching for gold that isn't there. Every third turn she lashes the
+    // player with gilded chains that ignore armor. The Tear of the Mere (from
+    // the Drowned Mere expansion) softens the chains.
+    // C is created fresh for every fight, so fleeing and coming back starts
+    // her pattern over cleanly.
+    isolde: {
+      attack() {
+        if (C.turn % 4 === 0 && C.hp < C.max * 0.75) {
+          if (!S.flags.vault_emptied) {
+            const heal = 30;
+            C.hp = Math.min(C.max, C.hp + heal);
+            print('Isolde snaps her fingers. Far below, in the vault, gold melts into light and flows up through the floor into her wounds. (She buys back ' + heal + ' health.)', 'danger');
+          } else {
+            print("Isolde snaps her fingers for gold... and nothing comes. Her face goes white. 'The vault. What did you DO to my vault?' (Her healing fails, and she loses her turn.)", 'magic');
+          }
+          return 0;
+        }
+        if (C.turn % 3 !== 0) return null;
+        let dmg = rand(14, 20);
+        print('Chains of molten gold whip out of the air and wrap around you, burning straight through your armor! (' + dmg + ' damage)', 'dmg');
+        if (S.amulet === 'mere_tear') {
+          dmg = Math.ceil(dmg / 2);
+          print("The Tear of the Mere flares cold and blue, and the chains hiss into steam. For a moment you hear Queen Elspeth's voice: 'Not again. Not another one who wants to live forever.' (You take " + dmg + '.)', 'magic');
+        }
+        return dmg;
+      },
+      defeated() { S.flags.isolde_dead = true; trueVictory(); return true; },
     },
   };
 
@@ -679,7 +714,8 @@
   // survive refreshes, closing the browser, deaths and new games.
   // The starting values: all zeros and no record-holder yet.
   function emptyRecords() {
-    return { started: 0, deaths: 0, wins: 0, bestLevel: 0, bestHero: '', fewestMoves: 0 };
+    // wins = Act 1 victories (Varkhul); trueWins = Act 2 victories (Isolde).
+    return { started: 0, deaths: 0, wins: 0, trueWins: 0, bestLevel: 0, bestHero: '', fewestMoves: 0 };
   }
   // Like the save loader, never trust stored data: keep only known fields with sane values.
   function readRecords() {
@@ -688,7 +724,7 @@
     try { o = JSON.parse(localStorage.getItem(RECORDS_KEY) || 'null'); } catch (e) { return r; }
     if (!o || typeof o !== 'object') return r;
     const int = (n) => Number.isInteger(n) && n >= 0 && n <= 1e9;
-    for (const k of ['started', 'deaths', 'wins', 'bestLevel', 'fewestMoves']) if (int(o[k])) r[k] = o[k];
+    for (const k of ['started', 'deaths', 'wins', 'trueWins', 'bestLevel', 'fewestMoves']) if (int(o[k])) r[k] = o[k];
     if (typeof o.bestHero === 'string') r.bestHero = o.bestHero.replace(/[^\p{L}\p{N} '\-]/gu, '').slice(0, 40);
     if (!r.bestLevel) r.bestHero = '';
     return r;
@@ -716,6 +752,7 @@
     $('clear-records-btn').hidden = r.started === 0;
     $('rec-started').textContent = r.started;
     $('rec-wins').textContent = r.wins;
+    $('rec-truewins').textContent = r.trueWins;
     $('rec-deaths').textContent = r.deaths;
     $('rec-level').textContent = r.bestLevel || '—';
     $('rec-level-who').textContent = r.bestHero;
@@ -740,23 +777,50 @@
     ].filter(Boolean));
   }
 
-  // Victory: prints the ending, deletes the finished save, records the win
-  // (and fastest win) in the Hall of Records, and shows your final stats.
-  function win() {
-    S.won = true;
+  // One line summing up the hero's adventure so far, for the ending screens.
+  function statsLine() {
     const mins = Math.max(1, Math.round((Date.now() - S.started) / 60000));
+    return S.name + ' the ' + D.CLASSES[S.cls].name + ' — Level ' + S.level + ' · ' + S.kills + ' foes defeated · ' + S.moves + ' moves · about ' + mins + ' minute' + (mins === 1 ? '' : 's') + '.';
+  }
+
+  // ACT 2: Varkhul's death is now the end of ACT 1, not the end of the game.
+  // It records the win (and fastest win) in the Hall of Records just like the
+  // old ending did, but it does NOT end the game or delete the save. The
+  // player can carry on to Act 2 with the same character, or start over.
+  function actOneComplete() {
     print('', 'spacer');
     print('The curse of Castle Duskholm is broken.', 'victory');
-    print('Dawn breaks over the ridge for the first time in twenty years, and in the village below, somebody starts ringing the chapel bell. You climb back into the light.', 'desc');
-    try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* ignore */ }
+    print('Dawn breaks over the ridge for the first time in twenty years, and in the village below, somebody starts ringing the chapel bell.', 'desc');
+    print("But Varkhul's crown, cold in your pack, bears a seal that isn't his: a gilded eye. Somebody sold him his forever. To the east of the castle gatehouse, the grave-mist is lifting from a road out of the valley.", 'quest');
     updateRecords((r) => {
       r.wins++;
       if (!r.fewestMoves || S.moves < r.fewestMoves) r.fewestMoves = S.moves;
     });
-    showModal('Victory!', [
-      'Varkhul, the Hollow King, is truly dead. Hollowmere is free — and you have been awarded three chickens, as promised.',
+    showModal('Act 1 Complete — The Hollow King', [
+      'Varkhul is dust, and Hollowmere is free — you have been awarded three chickens, as promised.',
+      "But the iron crown bears a seal that isn't his: a gilded eye, the mark of the Gilded Conclave of Vellmark.",
       S.flags.queen_rest ? 'Out on the mere, the drowned bell rings once more, all by itself. Queen Elspeth has her answer.' : null,
-      S.name + ' the ' + D.CLASSES[S.cls].name + ' — Level ' + S.level + ' · ' + S.kills + ' foes defeated · ' + S.moves + ' moves · about ' + mins + ' minute' + (mins === 1 ? '' : 's') + '.',
+      statsLine(),
+    ].filter(Boolean), [
+      { label: 'Continue to Act 2', action: () => { hideModal(); } },
+      { label: 'Play again', action: () => { hideModal(); showStart(); } },
+    ]);
+  }
+
+  // The TRUE ending (Isolde defeated): prints the ending, deletes the finished
+  // save, counts a true victory in the Hall of Records, and shows final stats.
+  function trueVictory() {
+    S.won = true;
+    print('', 'spacer');
+    print('The Gilded Conclave is broken.', 'victory');
+    print("The sun comes up over Vellmark. Down in Tanners' Row, people are opening their doors and scrubbing the gold paint off them. Mother Vesna has already started handing out what was in the vault.", 'desc');
+    try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* ignore */ }
+    updateRecords((r) => { r.trueWins++; });
+    showModal('True Victory!', [
+      'Varkhul bought forever, and you took it from him. Isolde sold forever, and you closed the shop.',
+      S.flags.ledger_delivered ? "Every crier in Vellmark is reading out the Conclave's ledger. The deathless nobles are discovering that nobody will sell them anything, not even bread." : null,
+      S.flags.queen_rest ? "Far to the west, on the mere, the drowned bell rings once more. Queen Elspeth, who refused to live forever, would have liked you." : null,
+      statsLine(),
     ].filter(Boolean), [{ label: 'Play again', action: () => { hideModal(); showStart(); } }]);
   }
 

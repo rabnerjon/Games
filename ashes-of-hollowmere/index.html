@@ -100,6 +100,8 @@
       <div id="records-grid" class="records-grid" hidden>
         <div><span>Adventures begun</span><b id="rec-started"></b></div>
         <div><span>Victories</span><b id="rec-wins"></b></div>
+        <!-- Act 2: games won all the way to the end (Isolde defeated). -->
+        <div><span>True victories</span><b id="rec-truewins"></b></div>
         <div><span>Deaths</span><b id="rec-deaths"></b></div>
         <div><span>Highest level</span><b id="rec-level"></b><small id="rec-level-who"></small></div>
         <div><span>Fastest victory</span><b id="rec-moves"></b><small>moves</small></div>
@@ -240,6 +242,8 @@
   <!-- Expansion: quests and recipes, then the Drowned Mere region. Both add to GameData, so they must load before game.js. -->
   <script src="systems.js"></script>
   <script src="mere.js"></script>
+  <!-- Act 2: the road to Vellmark. Also adds to GameData, so it loads before game.js too. -->
+  <script src="vellmark.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
