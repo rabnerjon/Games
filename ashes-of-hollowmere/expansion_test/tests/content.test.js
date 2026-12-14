@@ -86,9 +86,10 @@
     assertEqual(vg.canExit(fakeG(['vell_admitted']), 'e'), null, 'open after');
   });
 
-  test('iron crown waits in the sanctum', () => {
+  // A drop (not an item on the floor) so saves from before Act 2 still get it.
+  test('Varkhul drops the iron crown', () => {
     assertTrue(own(D.ITEMS, 'iron_crown'), 'item');
-    assertTrue(D.ROOMS.sanctum.items.includes('iron_crown'), 'in sanctum');
+    assertTrue(D.ENEMIES.lich.drops.some((d) => d.id === 'iron_crown' && d.chance === 1), 'always dropped');
     assertTrue(/eye/i.test(D.ITEMS.iron_crown.desc), 'describes the gilded eye');
   });
 
