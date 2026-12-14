@@ -298,7 +298,8 @@
       name: 'Vellmark Market Square', x: 3, y: -4, z: 0, art: 'market',
       desc: "A roaring market square: stalls of silk, spice, swords and suspicious pies. A town crier stands on an upturned barrel, shouting the news. Everything here is for sale, including, judging by the looks you're getting, you. You can 'list' the armorer's wares. The gate is west, a white temple south, Tanners' Row east, and north, above everything, the golden Spire.",
       exits: { w: 'vell_gate', s: 'vell_temple', e: 'tanners_row', n: 'spire_foyer' },
-      shop: ['vellmark_blade', 'brigandine', 'greater_healing', 'mana_potion', 'scroll_knock'],
+      // Torches, because the Undercity is pitch dark.
+      shop: ['vellmark_blade', 'brigandine', 'greater_healing', 'mana_potion', 'scroll_knock', 'torch'],
       features: [
         { kw: ['stalls', 'pies', 'pie', 'silk', 'spice'], text: "A pie seller assures you that the pies contain 'meat'. He will not say which." },
         { kw: ['spire', 'gold', 'tower'], text: 'The Gilded Spire, home of the Conclave. Every window is lit. Its doors are north of the square.' },
@@ -373,8 +374,8 @@
       name: 'The Undercity', x: 4, y: -4, z: -3, art: 'dungeon', dark: true,
       stumble: 'You splash blindly through the dark and walk face-first into a pipe. Something in the water nips your ankle. (-2 health) Maybe find a light.',
       desc(g) {
-        return "Old Vellmark, buried under the new one: brick tunnels, black water and the bones of streets. Pell the smuggler has a camp here on a dry ledge. A culvert runs back south to the King's Road, and a hatch leads up to Tanners' Row. To the west, an iron grate blocks a tunnel toward the Spire's foundations" +
-          (g.flag('grate_open') ? ', but it now hangs open.' : '.');
+        return "Old Vellmark, buried under the new one: brick tunnels, black water and the bones of streets. Pell the smuggler has a camp here on a dry ledge. A culvert runs back south to the King's Road, and a hatch leads up to Tanners' Row. To the west, " +
+          (g.flag('grate_open') ? 'an iron grate hangs open on a tunnel toward the Spire\'s foundations.' : 'an iron grate blocks a tunnel toward the Spire\'s foundations.');
       },
       exits: { u: 'tanners_row', s: 'king_road', w: 'spire_archive' },
       encounter: { chance: 0.3, pool: ['plague_rats'] },
@@ -459,8 +460,9 @@
       exits: { u: 'spire_foyer', e: 'undercity', n: 'spire_vault' },
       enemy: 'conclave_adept', items: ['conclave_ledger'],
       encounter: { chance: 0.2, pool: ['deathless_noble'] },
-      // The warded door opens freely from this side, so getting in here unseals it.
-      onEnter(g) { g.set('spire_unsealed'); },
+      // The warded door opens freely from this side, so getting in here unseals
+      // it. Coming in the back way still counts as finding the Spire (journal).
+      onEnter(g) { g.set('spire_unsealed'); g.set('spire_found'); },
       features: [
         { kw: ['jars', 'jar', 'names', 'glow'], text: "Each jar holds a faint, flickering light, labelled with a name and a street: 'TOMAS, TANNERS' ROW.' 'EDDA, TANNERS' ROW.' Years of life, bottled and waiting for a buyer." },
         { kw: ['shelves', 'ledgers', 'contracts'], text: "Contracts for immortality, signed by half the nobility of Vellmark. One, very old, is signed in a cramped, furious hand: VARKHUL." },
